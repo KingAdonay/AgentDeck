@@ -30,7 +30,7 @@ linux:
     - AppImage
     - deb
   category: Development
-  maintainer: Adonay Tezera <adonayeshetu2@gmail.com>
+  maintainer: Adonay Tezera <tezeraadonay1@gmail.com>
 
 publish:
   provider: github
