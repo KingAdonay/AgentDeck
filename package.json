@@ -1,6 +1,6 @@
 {
   "name": "agentdeck",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mission control for your coding agents — monitor every Claude Code and Codex CLI session from one window.",
   "main": "./out/main/index.js",
   "author": "Adonay Tezera <tezeraadonay1@gmail.com>",
