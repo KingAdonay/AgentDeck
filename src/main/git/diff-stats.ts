@@ -27,14 +27,17 @@ export function countUntracked(porcelain: string): number {
  * installed, directory gone, or a repo with no commits yet.
  */
 export async function readGitDiffStats(cwd: string): Promise<GitDiffStats | null> {
-  try {
-    const [diff, status] = await Promise.all([
-      run('git', ['diff', '--shortstat', 'HEAD'], { cwd, timeout: 5_000 }),
-      run('git', ['status', '--porcelain'], { cwd, timeout: 5_000 })
-    ])
-    return { ...parseShortstat(diff.stdout), untracked: countUntracked(status.stdout) }
-  } catch {
-    return null
+  // allSettled, not all: wait for both children to exit even when one fails
+  // fast, so no git process is left running with `cwd` as its working
+  // directory (on Windows that locks the directory against deletion).
+  const [diff, status] = await Promise.allSettled([
+    run('git', ['diff', '--shortstat', 'HEAD'], { cwd, timeout: 5_000 }),
+    run('git', ['status', '--porcelain'], { cwd, timeout: 5_000 })
+  ])
+  if (diff.status === 'rejected' || status.status === 'rejected') return null
+  return {
+    ...parseShortstat(diff.value.stdout),
+    untracked: countUntracked(status.value.stdout)
   }
 }
 

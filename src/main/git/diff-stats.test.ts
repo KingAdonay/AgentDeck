@@ -52,7 +52,7 @@ describe('readGitDiffStats against a real repo', () => {
   })
 
   afterAll(() => {
-    rmSync(repo, { recursive: true, force: true })
+    rmSync(repo, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
   })
 
   it('reports modifications and untracked files', async () => {
@@ -72,7 +72,7 @@ describe('readGitDiffStats against a real repo', () => {
     try {
       expect(await readGitDiffStats(plain)).toBeNull()
     } finally {
-      rmSync(plain, { recursive: true, force: true })
+      rmSync(plain, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
     }
     expect(await readGitDiffStats('/definitely/not/here')).toBeNull()
   })
