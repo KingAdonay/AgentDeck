@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
+  // Media capture has its own config (playwright.media.config.ts).
+  testIgnore: 'media/**',
   // One Electron app instance at a time.
   workers: 1,
   fullyParallel: false,

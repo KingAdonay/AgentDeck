@@ -1,6 +1,7 @@
 name: Release
 
-# Tag a version to cut a release:  git tag v0.2.0 && git push --tags
+# Tag main to cut a release:  git tag -a v0.2.0 -m "AgentDeck v0.2.0" && git push origin v0.2.0
+# (full flow in docs/RELEASING.md)
 # electron-builder uploads platform artifacts to a draft GitHub release
 # via the repo's GITHUB_TOKEN; review and publish the draft by hand.
 on:
