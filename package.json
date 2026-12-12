@@ -1,11 +1,11 @@
 {
   "name": "agentdeck",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mission control for your coding agents — monitor every Claude Code and Codex CLI session from one window.",
   "main": "./out/main/index.js",
   "author": "Adonay Tezera <tezeraadonay1@gmail.com>",
   "license": "MIT",
-  "homepage": "https://github.com/kingadonay/agentdeck#readme",
+  "homepage": "https://github.com/KingAdonay/AgentDeck#readme",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
@@ -21,6 +21,8 @@
     "test:watch": "vitest",
     "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json --composite false",
     "test:e2e": "npm run build && playwright test",
+    "media:capture": "npm run build && playwright test -c playwright.media.config.ts",
+    "media:gif": "python3 scripts/encode-gif.py",
     "dist": "electron-vite build && electron-builder",
     "dist:dir": "electron-vite build && electron-builder --dir",
     "postinstall": "node scripts/patch-dev-electron-name.mjs"
@@ -51,6 +53,6 @@
     "vitest": "^4.1.9",
     "zustand": "^5.0.14"
   },
-  "repository": "github:kingadonay/agentdeck",
+  "repository": "github:KingAdonay/AgentDeck",
   "productName": "AgentDeck"
 }
