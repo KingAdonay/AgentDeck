@@ -52,22 +52,35 @@ The heart of the app; zero UI. Everything here is pure TypeScript tested against
 | 4.2 | Token/cost aggregation from usage entries; session + project rollups   | fixture tests match hand-computed totals |
 | 4.3 | Board filtering/sorting (status, cost, recency)                        | Playwright filter tests                  |
 
-## M5 — Second agent + public release (5.1 ✅ · 5.2 ✅ · 5.3 ✅ pending repo)
+## M5 — Second agent + public release ✅
 
-Remaining before v0.1.0: create the GitHub repository, push, confirm CI green, convert
-[good-first-issues](good-first-issues.md) into labeled issues, record a demo GIF, tag `v0.1.0`.
+The repository is public with CI in place. `v0.1.0`–`v0.1.2` were tagged through the release
+workflow as drafts; `v0.1.3` is the first published release (5.9).
 
 | #   | Task                                                                          | Done when                                     |
 | --- | ----------------------------------------------------------------------------- | --------------------------------------------- |
 | 5.1 | Codex CLI adapter (`~/.codex/sessions`) via the same `AgentAdapter` interface | fixture tests; proves the abstraction         |
 | 5.2 | electron-builder packaging, icons, release workflow (mac/win/linux)           | tagged release produces installable artifacts |
-| 5.3 | README demo GIF, architecture docs, labeled good-first-issues                 | a stranger can contribute unaided             |
+| 5.3 | README demo GIF, architecture docs, good-first-issues list                    | a stranger can contribute unaided             |
 
 ## M5.5 — Task history ✅
 
 | #   | Task                                                                                | Done when                                                       |
 | --- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | 5.4 | Local SQLite task history (metadata only) + per-session lines changed + History tab | Playwright: tasks still listed after their transcripts are gone |
+| 5.5 | Codex model + token usage on cards and in history                                   | fixture tests for cumulative token snapshots (ADR 0002 §2–3)    |
+
+## M5.6 — Release hardening
+
+| #    | Task                                                                                                                                          | Done when                                                                                                      |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 5.6  | ✅ Open-source repo setup: `stage` → `main` flow, coverage gate, cross-OS CI, branch rulesets, release-tag ruleset, environment-gated signing | a PR can't merge without review + green `quality`/`unit`/`e2e`/`build`; only the maintainer can push `v*` tags |
+| 5.7  | ✅ Cross-platform fixes (Windows git diff/status, Node 24 baseline, Windows zip target)                                                       | CI `build` green on all three OSes                                                                             |
+| 5.8  | ✅ macOS code signing + notarization in the release workflow                                                                                  | `spctl` reports `source=Notarized Developer ID` on the dmg                                                     |
+| 5.9  | Publish the first non-draft release (`v0.1.3`)                                                                                                | latest release page lists every platform's artifacts                                                           |
+| 5.10 | Convert [good-first-issues](good-first-issues.md) into labeled GitHub issues                                                                  | each item is an issue labeled `good first issue`                                                               |
+| 5.11 | Windows code signing (Authenticode or Azure Trusted Signing)                                                                                  | no SmartScreen "unknown publisher" warning                                                                     |
+| 5.12 | Auto-updates via `electron-updater` (GitHub provider)                                                                                         | an installed build updates itself to the next release                                                          |
 
 ## M6 — Interactive control (post-v1, community roadmap)
 

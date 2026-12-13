@@ -1,6 +1,7 @@
 name: Release
 
-# Tag a version to cut a release:  git tag v0.2.0 && git push --tags
+# Tag main to cut a release:  git tag -a v0.2.0 -m "AgentDeck v0.2.0" && git push origin v0.2.0
+# (full flow in docs/RELEASING.md)
 # electron-builder uploads platform artifacts to a draft GitHub release
 # via the repo's GITHUB_TOKEN; review and publish the draft by hand.
 on:
@@ -38,7 +39,25 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Package, sign, notarize and upload to draft release (macOS)
+        if: runner.os == 'macOS'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        # electron-builder silently skips signing/notarizing when these are
+        # empty, which would ship an unsigned dmg; fail instead.
+        run: |
+          for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v is not set"; exit 1; fi
+          done
+          npx electron-builder --publish always
+
       - name: Package and upload to draft release
+        if: runner.os != 'macOS'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --publish always
